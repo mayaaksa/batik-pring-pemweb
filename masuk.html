@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Batik Pring Sedapur</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --coklat-batik: #5d4037;
+            --krem-bg: #fdfaf7;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--krem-bg);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--coklat-batik) !important;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: #c5a059 !important;
+        }
+
+        .page-header {
+            background: linear-gradient(45deg, var(--coklat-batik), #8d6e63);
+            padding: 100px 0 60px;
+            color: white;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 50px;
+        }
+
+        .login-box {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .btn-batik {
+            background: var(--coklat-batik);
+            color: white;
+            border: none;
+        }
+
+        .link {
+            cursor: pointer;
+            color: var(--coklat-batik);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box shadow">
+
+        <h4 class="fw-bold text-center mb-4" id="judul">Masuk</h4>
+
+        <!-- FORM LOGIN -->
+        <form id="formLogin" onsubmit="login(event)">
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" id="loginEmail" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" id="loginPass" class="form-control" required>
+            </div>
+
+            <button class="btn btn-batik w-100">Masuk</button>
+
+            <p class="text-center mt-3">
+                Belum punya akun?
+                <span class="link" onclick="toggleForm()">Daftar</span>
+            </p>
+
+        </form>
+
+        <!-- FORM DAFTAR -->
+        <form id="formDaftar" style="display:none;" onsubmit="daftar(event)">
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" id="daftarEmail" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" id="daftarPass" class="form-control" required>
+            </div>
+
+            <button class="btn btn-batik w-100">Daftar</button>
+
+            <p class="text-center mt-3">
+                Sudah punya akun?
+                <span class="link" onclick="toggleForm()">Masuk</span>
+            </p>
+
+        </form>
+
+            <div id="successBox" class="text-center py-5 shadow-sm" style="display:none; background: white; border-radius: 30px; border: 1px solid #eee;">
+            <div class="mb-4">
+                <i class="bi bi-check-circle-fill" style="font-size: 5rem; color: #5d4037; filter: drop-shadow(0px 4px 10px rgba(149, 146, 141, 0.3));"></i>
+            </div>
+            
+            <h3 class="fw-bold" style="color: var(--coklat-batik);">Berhasil!</h3>
+            <p id="successText" class="text-muted px-4"></p>
+
+            <div class="mt-4 d-grid gap-2 d-md-block">
+                <a href="index.html" class="btn btn-batik rounded-pill px-4 shadow">
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+
+    <script>
+        function toggleForm() {
+            let login = document.getElementById("formLogin");
+            let daftar = document.getElementById("formDaftar");
+            let judul = document.getElementById("judul");
+
+            if (login.style.display !== "none") {
+                login.style.display = "none";
+                daftar.style.display = "block";
+                judul.innerText = "Daftar";
+            } else {
+                login.style.display = "block";
+                daftar.style.display = "none";
+                judul.innerText = "Masuk";
+            }
+        }
+
+        function daftar(e) {
+            e.preventDefault();
+
+            let email = document.getElementById("daftarEmail").value;
+            let pass = document.getElementById("daftarPass").value;
+
+            let user = { email, pass };
+
+            localStorage.setItem("user", JSON.stringify(user));
+
+            tampilSukses("Akun berhasil dibuat!");
+        }
+
+        function login(e) {
+            e.preventDefault();
+
+            let email = document.getElementById("loginEmail").value;
+            let pass = document.getElementById("loginPass").value;
+
+            let user = JSON.parse(localStorage.getItem("user"));
+
+            if (user && user.email === email && user.pass === pass) {
+                tampilSukses("Login berhasil!");
+            } else {
+                alert("Email atau password salah!");
+            }
+        }
+
+        function tampilSukses(pesan) {
+            document.getElementById("formLogin").style.display = "none";
+            document.getElementById("formDaftar").style.display = "none";
+            document.getElementById("successBox").style.display = "block";
+
+            document.getElementById("successText").innerText = pesan;
+        }
+    </script>
+
+</body>
+
+</html>

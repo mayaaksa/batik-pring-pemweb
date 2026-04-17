@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan - Batik Pring Sedapur Magetan</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --coklat-batik: #5d4037;
+            --krem-bg: #fdfaf7;
+            --aksen-emas: #c5a059;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--krem-bg);
+            color: #333;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--coklat-batik) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--aksen-emas) !important;
+        }
+
+        .page-header {
+            background: linear-gradient(45deg, var(--coklat-batik), #8d6e63);
+            padding: 100px 0 60px;
+            color: white;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 80px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background: var(--coklat-batik);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .btn-batik {
+            background: var(--coklat-batik);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-flower1"></i> PRING SEDAPUR</a>
+
+            <ul class="navbar-nav ms-auto text-uppercase fw-bold">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="lokasi.html">Lokasi</a></li>
+                <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="keranjang.html">Keranjang</a></li>
+                <li class="nav-item">
+                    <a class="nav-link active text-primary border-bottom border-primary" href="#">Pesanan</a>
+                </li>
+                <li class="nav-item px-lg-2">
+                    <a class="btn btn-outline-dark btn-sm rounded-pill" href="masuk.html">Masuk</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header text-center">
+        <h1 class="display-3 fw-bold">PESANAN</h1>
+        <h2 class="lead opacity-75">Lengkapi data dan konfirmasi pesanan</p>
+    </section>
+
+    <section class="container pb-5">
+        <div class="box shadow-sm">
+            <h5 class="fw-bold mb-3">Produk</h5>
+
+            <div id="listProduk"></div>
+
+            <p id="pesanKosong" class="text-muted"></p>
+
+            <hr>
+            <p>Total: <strong id="totalHarga">Rp 0</strong></p>
+        </div>
+
+        <div class="box shadow-sm">
+            <h5 class="fw-bold mb-3">Data Pengiriman</h5>
+
+            <form onsubmit="tambahPesanan(event)">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Nama</label>
+                        <input type="text" id="nama" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>No. HP</label>
+                        <input type="text" id="hp" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Alamat</label>
+                    <textarea id="alamat" class="form-control" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Kota</label>
+                        <input type="text" id="kota" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Provinsi</label>
+                        <input type="text" id="provinsi" class="form-control" required>
+                    </div>
+                </div>
+                <p style="font-style: italic; color: blue   ; font-size: 0.9rem;">
+                    *Pembayaran hanya dapat melalui QRIS dengan klik "Bayar" pada "Data Pesanan"
+                </p>
+
+                <button class="btn btn-batik w-100">Simpan Pesanan</button>
+            </form>
+        </div>
+
+        <!-- TABEL -->
+        <div class="box shadow-sm">
+            <h5 class="fw-bold mb-3">Data Pesanan</h5>
+
+            <table class="table table-bordered text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nama</th>
+                        <th>No HP</th>
+                        <th>Alamat</th>
+                        <th>Kota</th>
+                        <th>Provinsi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelPesanan"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 class="mb-3">Batik Pring Sedapur</h4>
+                    <p class="mb-4">Desa Sidomukti, Kec. Plaosan, Kabupaten Magetan, Jawa Timur.</p>
+                    <div class="mb-4">
+                        <a href="#" class="text-white me-3 fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3 fs-4"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                    <hr class="bg-light">
+                    <p class="small mb-0 opacity-75">&copy; 2026 ETS Pemrograman Web - C - Maya Aksa Fibellanindy</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function formatRupiah(angka) {
+            return "Rp " + angka.toLocaleString("id-ID");
+        }
+
+        function loadProduk() {
+            let data = JSON.parse(localStorage.getItem("keranjang")) || [];
+            let container = document.getElementById("listProduk");
+            let total = 0;
+
+            container.innerHTML = "";
+
+            if (data.length === 0) {
+                document.getElementById("pesanKosong").innerHTML =
+                    'Pilih produk terlebih dahulu di <a href="katalog.html">Katalog</a>';
+                return;
+            }
+
+            data.forEach(item => {
+                let subtotal = item.harga * item.qty;
+                total += subtotal;
+
+                container.innerHTML += `
+        <div class="d-flex justify-content-between border-bottom py-2">
+            <span>${item.nama} (x${item.qty})</span>
+            <span>${formatRupiah(subtotal)}</span>
+        </div>
+        `;
+            });
+
+            document.getElementById("totalHarga").innerText = formatRupiah(total);
+        }
+
+        function tambahPesanan(e) {
+            e.preventDefault();
+
+            let nama = document.getElementById("nama").value;
+            let hp = document.getElementById("hp").value;
+            let alamat = document.getElementById("alamat").value;
+            let kota = document.getElementById("kota").value;
+            let provinsi = document.getElementById("provinsi").value;
+
+            let row = `
+    <tr>
+        <td>${nama}</td>
+        <td>${hp}</td>
+        <td>${alamat}</td>
+        <td>${kota}</td>
+        <td>${provinsi}</td>
+        <td>
+            <button class="btn btn-light btn-sm" onclick="bayar(this)">
+                Bayar
+            </button>
+            <button class="btn btn-dark btn-sm" onclick="batal(this)">
+                Batal
+            </button>
+        </td>
+    </tr>
+    `;
+
+            document.getElementById("tabelPesanan").innerHTML += row;
+
+            document.querySelector("form").reset();
+        }
+
+        function batal(btn) {
+            if (confirm("Yakin ingin membatalkan pesanan?")) {
+                btn.closest("tr").remove();
+            }
+        }
+
+        window.onload = loadProduk;
+    </script>
+
+</body>
+
+</html>
